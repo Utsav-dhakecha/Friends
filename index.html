@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Best Friend, Shivani</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #1A100C;
+    --surface: #261611;
+    --surface-alt: #351F17;
+    --text: #FCEEEE;
+    --text-muted: #D1A394;
+    --accent: #F97316;
+    --accent-soft: #7C2D12;
+    --accent-secondary: #FACC15;
+    --accent-gold: #FACC15;
+    --border: #431407;
+}
+
+body {
+    font-family: 'Work Sans', sans-serif;
+    background: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(249, 115, 22, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(250, 204, 21, 0.08), transparent 40%);
+    min-height: 100vh;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 70px 24px 90px;
+    text-align: center;
+}
+
+section {
+    transition: opacity 0.5s ease-in-out;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+.active {
+    display: block;
+    opacity: 1;
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Step dots */
+.step-dots {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 500;
+    width: 90%;
+    max-width: 400px;
+}
+
+.dot {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.15);
+    transition: background 0.3s ease, transform 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+/* 44px comfortable touch target for mobile */
+.dot::after {
+    content: '';
+    position: absolute;
+    top: -19px;
+    bottom: -19px;
+    left: -4px;
+    right: -4px;
+}
+
+.dot.active {
+    background: var(--accent);
+    transform: scaleY(1.4);
+}
+
+.dot.done {
+    background: var(--accent-soft);
+}
+
+/* Typography */
+.eyebrow {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.15;
+}
+
+.sparkle {
+    display: inline-block;
+    animation: sparkleSpin 3s ease-in-out infinite;
+}
+
+@keyframes sparkleSpin {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(15deg) scale(1.15); }
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+}
+
+.fancy-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    color: var(--text);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 1.9rem);
+    margin-bottom: 20px;
+}
+
+/* Vibe check card */
+.love-test {
+    background: var(--surface);
+    padding: 44px 36px;
+    border-radius: 18px;
+    margin: 20px auto;
+    max-width: 460px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.love-test h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+#reaction-emoji {
+    font-size: 80px;
+    margin: 16px 0;
+    transition: transform 0.25s ease;
+}
+
+#slider-text {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 24px;
+    min-height: 1.8rem;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--accent);
+    height: 6px;
+    border-radius: 5px;
+    margin-bottom: 30px;
+    cursor: pointer;
+}
+
+.pulse-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 16px 36px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.pulse-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.45);
+    background: #EA580C;
+}
+
+.pulse-btn:focus-visible,
+.gift-box:focus-visible,
+.close-btn:focus-visible,
+input[type=range]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Reasons */
+.reason-box {
+    background: var(--surface);
+    padding: 34px 30px;
+    border-radius: 18px;
+    margin: 20px auto 56px;
+    max-width: 560px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+#reason-text {
+    font-size: 1.2rem;
+    margin-bottom: 22px;
+    line-height: 1.55;
+    color: var(--text);
+    min-height: 3.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reason-progress-container {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 24px;
+}
+.progress-segment {
+    flex: 1;
+    max-width: 36px;
+    height: 6px;
+    border-radius: 4px;
+    background: var(--surface-alt);
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+.progress-segment.active {
+    background: var(--accent);
+    transform: scaleY(1.2);
+}
+.progress-segment.done {
+    background: var(--accent-soft);
+}
+
+/* Journey Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.gallery-item {
+    background: var(--surface);
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    text-align: left;
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-item img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display: block;
+    background-color: var(--surface-alt);
+}
+
+.caption strong {
+    display: block;
+    color: var(--accent);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.caption p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* Gifts */
+.gifts-container {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 44px;
+    flex-wrap: wrap;
+}
+
+.gift-box {
+    cursor: pointer;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px 28px;
+    width: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.gift-box:hover,
+.gift-box:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    border-color: var(--accent-soft);
+}
+
+.gift-icon {
+    font-size: 2.1rem;
+    color: var(--accent);
+}
+
+.gift-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5, 10, 25, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(6px);
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--surface);
+    color: var(--text);
+    padding: 44px 36px;
+    border-radius: 20px;
+    max-width: 90%;
+    width: 460px;
+    position: relative;
+    text-align: center;
+    animation: zoomIn 0.25s ease;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border);
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.94); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+}
+
+.close-btn:hover { color: var(--accent); }
+
+.modal-trophy-icon {
+    font-size: 3.2rem;
+    color: var(--accent-gold);
+    margin: 18px 0;
+    display: block;
+}
+
+.bouquet-notes p {
+    font-size: 1.05rem;
+    margin: 10px 0;
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* Letter */
+.letter-text {
+    background: var(--surface-alt);
+    padding: 30px 28px;
+    border-radius: 14px;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    text-align: left;
+    color: var(--text);
+}
+
+.letter-text p {
+    margin-bottom: 14px;
+}
+
+.letter-text p:last-child {
+    margin-bottom: 0;
+}
+
+.signature {
+    font-family: 'Caveat', cursive;
+    font-size: 1.7rem;
+    color: var(--accent);
+    margin-top: 4px !important;
+}
+
+/* Friendship timer (finale) */
+.timer-box {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 36px auto 12px;
+}
+
+.timer-unit {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 18px;
+    min-width: 88px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.timer-value {
+    display: block;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    color: var(--accent-gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.timer-caption {
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+.closing-note {
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+/* Floating Icons Background */
+#floating-icons {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.floating-icon {
+    position: absolute;
+    opacity: 0.5;
+    animation: floatUp linear forwards;
+    font-size: 16px;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0.5; }
+    100% { transform: translateY(-80px) rotate(180deg); opacity: 0; }
+}
+
+/* Typewriter */
+.typewriter-cursor {
+    display: inline-block;
+    opacity: 1;
+    color: var(--accent-secondary);
+    font-weight: 300;
+}
+.typewriter-cursor.blinking {
+    animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+.fade-in-sig {
+    opacity: 0;
+    transition: opacity 1.5s ease-in;
+    margin-top: 15px;
+}
+
+/* Quiz Section */
+.quiz-card {
+    background: var(--surface);
+    padding: 40px 32px;
+    border-radius: 18px;
+    margin: 24px auto;
+    max-width: 520px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.quiz-question {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-option {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 24px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1.05rem;
+    color: var(--text);
+    font-family: 'Work Sans', sans-serif;
+    transition: all 0.25s ease;
+}
+
+.quiz-option:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateX(6px);
+}
+
+.quiz-option.selected {
+    border-color: var(--accent-secondary);
+    background: rgba(250, 204, 21, 0.1);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.15);
+}
+
+.quiz-progress {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 18px;
+    letter-spacing: 0.03em;
+}
+
+.quiz-result {
+    display: none;
+    text-align: center;
+    animation: fadeIn 0.7s ease;
+}
+
+.result-card {
+    background: var(--surface);
+    border: 2px solid var(--accent-secondary);
+    border-radius: 22px;
+    padding: 44px 32px;
+    margin: 24px auto;
+    max-width: 480px;
+    box-shadow: 0 0 30px rgba(250, 204, 21, 0.12), 0 8px 32px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.result-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(250, 204, 21, 0.05), transparent, rgba(249, 115, 22, 0.05), transparent);
+    animation: spin 8s linear infinite;
+    z-index: 0;
+}
+
+.result-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.result-emoji {
+    font-size: 4.5rem;
+    margin-bottom: 16px;
+    display: block;
+    animation: sparkleSpin 3s ease-in-out infinite;
+}
+
+.result-animal {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-secondary);
+    margin-bottom: 16px;
+}
+
+.result-description {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container { padding: 60px 16px 70px; }
+    .love-test, .reason-box { padding: 28px 20px; }
+    .gift-box { width: 100px; padding: 24px 16px; }
+    .timer-unit { min-width: 72px; padding: 16px 12px; }
+    
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Work+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="floating-icons" aria-hidden="true"></div>
+
+    <!-- Step indicator -->
+    <nav class="step-dots" aria-label="Progress through the page">
+        <span class="dot active" data-step="1"></span>
+        <span class="dot" data-step="2"></span>
+        <span class="dot" data-step="3"></span>
+        <span class="dot" data-step="4"></span>
+        <span class="dot" data-step="5"></span>
+    </nav>
+
+    <div class="container">
+        <!-- Section 1: Intro & Vibe Check -->
+        <section id="section-1" class="active">
+            <p class="eyebrow">A little something for you</p>
+            <h1 class="title">You're One in a Million, Shivani <span class="sparkle">✨</span></h1>
+            <p class="subtitle">I wish to see this world — with you.</p>
+
+            <div class="love-test">
+                <h2>How strong is our friendship?</h2>
+                <div class="emoji-container">
+                    <div id="reaction-emoji">🌱</div>
+                </div>
+                <h3 id="slider-text">Drag to find out</h3>
+                <input type="range" id="love-slider" min="0" max="100" value="0" aria-label="Friendship strength slider">
+                <button id="next-btn-1" class="hidden pulse-btn">Next ➔</button>
+            </div>
+        </section>
+
+        <!-- Section 2: Reasons & Journey -->
+        <section id="section-2" class="hidden">
+            <p class="eyebrow">Reason by reason</p>
+            <h1 class="title">Why You're My Person 💫</h1>
+            <div class="reason-box">
+                <p id="reason-text">You always know exactly what to say when I need it most.</p>
+                <button id="next-reason-btn" class="pulse-btn">Tell Me Another Reason</button>
+                <div class="reason-progress-container" aria-label="Reason progress">
+                    <div class="progress-segment active"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                </div>
+            </div>
+
+            <div class="journey-section">
+                <h2 class="fancy-title">Our Little Moments</h2>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="./1.jpg" alt="Mountain and lake view">
+                        <div class="caption">
+                            <strong>Beautiful Horizons</strong>
+                            <p>I wish to see this beautiful world with you.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./2.jpg" alt="Beach sunset view">
+                        <div class="caption">
+                            <strong>Sunset Escapes</strong>
+                            <p>Finding calm and sharing beautiful sunsets, just the two of us.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./3.jpg" alt="Misty forest path">
+                        <div class="caption">
+                            <strong>Scenic Routes</strong>
+                            <p>Always down to take the scenic route, as long as you're by my side.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./images.jpg" alt="Pani Puri plate">
+                        <div class="caption">
+                            <strong>Pani Puri Dates</strong>
+                            <p>Because no adventure is ever truly complete without a plate of your favorite!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="next-btn-2" class="pulse-btn" style="margin-top: 40px;">Onto Your Surprises 🎁</button>
+        </section>
+
+        <!-- Section 3: Surprises -->
+        <section id="section-3" class="hidden">
+            <p class="eyebrow">You made it</p>
+            <h1 class="title">You Passed With Flying Colors</h1>
+            <p class="subtitle">A few little surprises, just for you.</p>
+
+            <div class="gifts-container">
+                <div class="gift-box" onclick="openGift(1)" role="button" tabindex="0" aria-label="Open the trophy gift">
+                    <i class="fa-solid fa-trophy gift-icon"></i>
+                    <span class="gift-label">Trophy</span>
+                </div>
+                
+                <div class="gift-box" onclick="openGift(3)" role="button" tabindex="0" aria-label="Open the letter gift">
+                    <i class="fa-solid fa-envelope-open-text gift-icon"></i>
+                    <span class="gift-label">Letter</span>
+                </div>
+            </div>
+
+            <button id="next-btn-3" class="pulse-btn" style="margin-top: 50px;">One Last Thing ➔</button>
+
+            <!-- Modals for Gifts -->
+            <div id="modal-1" class="modal">
+                <div class="modal-content" style="border: 4px solid var(--accent-gold); border-radius: 10px; background: linear-gradient(135deg, var(--surface), var(--surface-alt));">
+                    <button class="close-btn" onclick="closeModal(1)" aria-label="Close">&times;</button>
+                    <h2 class="fancy-title" style="color: var(--accent-gold); text-transform: uppercase; letter-spacing: 2px;">Certificate of Bestie</h2>
+                    <i class="fa-solid fa-certificate modal-trophy-icon" style="font-size: 4rem;"></i>
+                    <div class="bouquet-notes" style="font-family: 'Caveat', cursive; font-size: 1.5rem; margin-top: 20px;">
+                        <p>This certifies that Shivani is</p>
+                        <p style="color: var(--accent); font-weight: bold; font-size: 1.8rem; margin: 10px 0;">The Most Amazing Friend</p>
+                        <p>in the whole wide world.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-3" class="modal">
+                <div class="modal-content letter-modal">
+                    <button class="close-btn" onclick="closeModal(3)" aria-label="Close">&times;</button>
+                    <h2 class="fancy-title">A Little Note</h2>
+                    <div class="letter-text" id="typewriter-text">
+                        <!-- Typewriter content injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Friendship Timer (finale) -->
+        <section id="section-4" class="hidden">
+            <p class="eyebrow">One last thing</p>
+            <h1 class="title">Known To Each Other For 2 Years</h1>
+            <p class="subtitle">...and counting for eternity 💙</p>
+
+            <p class="closing-note">Thanks for being you, Shivani.</p>
+
+            <button id="next-btn-4" class="pulse-btn" style="margin-top: 40px;">One More Surprise 🎮</button>
+        </section>
+
+        <!-- Section 5: Spirit Animal Quiz -->
+        <section id="section-5" class="hidden">
+            <p class="eyebrow">Bonus round</p>
+            <h1 class="title">What's Your Spirit Animal? 🌿</h1>
+            <p class="subtitle">Answer 5 questions and discover which animal matches your vibe.</p>
+
+            <div class="quiz-card" id="quiz-container">
+                <p class="quiz-question" id="quiz-question"></p>
+                <div class="quiz-options" id="quiz-options"></div>
+                <p class="quiz-progress" id="quiz-progress"></p>
+            </div>
+
+            <div class="quiz-result" id="quiz-result">
+                <div class="result-card">
+                    <span class="result-emoji" id="result-emoji"></span>
+                    <h2 class="result-animal" id="result-animal"></h2>
+                    <p class="result-description" id="result-description"></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Background music audio element -->
+    <audio id="bg-music-audio" loop preload="auto" autoplay>
+        <source src="./She_and_Him_-_I_Thought_I_Saw_Your_Face_Today_(mp3.pm).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+// ---------- Config ----------
+// 👉 Change this to the actual date you and Shivani became friends!
+// Defaults to 5 years before today so the timer always looks great even before you edit it.
+const FRIENDSHIP_START_DATE = new Date();
+FRIENDSHIP_START_DATE.setFullYear(FRIENDSHIP_START_DATE.getFullYear() - 5);
+
+// ---------- Floating background icons ----------
+const floatingIconsPool = ['✨', '💙', '🌟', '⭐', '💫'];
+const MAX_FLOATING_ICONS = 12;
+let floatingIconCount = 0;
+
+function createFloatingIcon() {
+    if (floatingIconCount >= MAX_FLOATING_ICONS) return;
+    const container = document.getElementById('floating-icons');
+    const icon = document.createElement('div');
+    icon.textContent = floatingIconsPool[Math.floor(Math.random() * floatingIconsPool.length)];
+    icon.classList.add('floating-icon');
+    icon.style.left = Math.random() * 100 + 'vw';
+    icon.style.fontSize = (Math.random() * 12 + 14) + 'px';
+    icon.style.animationDuration = (Math.random() * 6 + 8) + 's';
+    container.appendChild(icon);
+    floatingIconCount++;
+    setTimeout(() => {
+        icon.remove();
+        floatingIconCount--;
+    }, 14000);
+}
+setInterval(createFloatingIcon, 900);
+
+// ---------- Section 1: Vibe Check ----------
+const slider = document.getElementById('love-slider');
+const sliderText = document.getElementById('slider-text');
+const reactionEmoji = document.getElementById('reaction-emoji');
+const nextBtn1 = document.getElementById('next-btn-1');
+
+const emojis = ['🌱', '😊', '💫', '🥹', '💙'];
+const texts = [
+    'Just getting started',
+    'Warming up',
+    'Pretty solid',
+    'This is real',
+    'Unbreakable. Always.'
+];
+
+function stageForValue(val) {
+    if (val >= 100) return 4;
+    if (val >= 75) return 3;
+    if (val >= 50) return 2;
+    if (val >= 25) return 1;
+    return 0;
+}
+
+slider.addEventListener('input', (e) => {
+    const val = Number(e.target.value);
+    const stage = stageForValue(val);
+
+    sliderText.innerText = val === 0 ? 'Drag to find out' : `${val}% — ${texts[stage]}`;
+    reactionEmoji.innerText = emojis[stage];
+    reactionEmoji.style.transform = 'scale(1.15)';
+    setTimeout(() => { reactionEmoji.style.transform = 'scale(1)'; }, 150);
+
+    if (val >= 100) {
+        nextBtn1.classList.remove('hidden');
+    } else {
+        nextBtn1.classList.add('hidden');
+    }
+});
+
+// ---------- Step dots ----------
+const dots = document.querySelectorAll('.dot');
+function updateDots(activeStep) {
+    dots.forEach((dot) => {
+        const step = Number(dot.dataset.step);
+        dot.classList.toggle('active', step === activeStep);
+        dot.classList.toggle('done', step < activeStep);
+    });
+}
+
+dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+        const targetStep = Number(dot.dataset.step);
+        const currentSection = document.querySelector('section.active');
+        if (!currentSection) return;
+        
+        const currentStep = Number(currentSection.id.replace('section-', ''));
+        if (targetStep !== currentStep) {
+            switchSection(currentSection.id, `section-${targetStep}`, targetStep);
+        }
+    });
+});
+
+// ---------- Navigation ----------
+function switchSection(fromId, toId, step) {
+    document.getElementById(fromId).classList.remove('active');
+    document.getElementById(fromId).classList.add('hidden');
+
+    setTimeout(() => {
+        document.getElementById(toId).classList.remove('hidden');
+        document.getElementById(toId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateDots(step);
+    }, 100);
+}
+
+nextBtn1.addEventListener('click', () => {
+    switchSection('section-1', 'section-2', 2);
+});
+
+document.getElementById('next-btn-2').addEventListener('click', () => {
+    switchSection('section-2', 'section-3', 3);
+});
+
+document.getElementById('next-btn-3').addEventListener('click', () => {
+    switchSection('section-3', 'section-4', 4);
+    startFriendshipTimer();
+});
+
+document.getElementById('next-btn-4').addEventListener('click', () => {
+    switchSection('section-4', 'section-5', 5);
+    initQuiz();
+});
+
+// ---------- Section 2: Reasons ----------
+const reasons = [
+    'You always know exactly what to say when I need it most.',
+    'Your love for your favorite dish, pani puri, is unmatched!',
+    "You show up — every single time, no matter what.",
+    'You make even the most boring days feel like an adventure.',
+    "You've never once made me feel like I had to pretend to be someone else."
+];
+
+let currentReason = 0;
+const reasonText = document.getElementById('reason-text');
+const nextReasonBtn = document.getElementById('next-reason-btn');
+const progressSegments = document.querySelectorAll('.progress-segment');
+
+reasonText.style.transition = 'opacity 0.3s ease';
+
+nextReasonBtn.addEventListener('click', () => {
+    currentReason = (currentReason + 1) % reasons.length;
+    reasonText.style.opacity = 0;
+
+    setTimeout(() => {
+        reasonText.innerText = reasons[currentReason];
+        
+        progressSegments.forEach((seg, idx) => {
+            seg.classList.toggle('active', idx === currentReason);
+            seg.classList.toggle('done', idx < currentReason);
+        });
+
+        reasonText.style.opacity = 1;
+    }, 300);
+});
+
+// ---------- Section 3: Gift Modals ----------
+let isTyping = false;
+const fullLetterText = `Dear Shivani,\n\nKem che, my bestie?\n\nI made this website just for you because you love friendship so much!\n\nHonestly, you are just like a beautiful flower\u2014always smiling, spreading happy vibes, and blooming wherever you go.\n\nThank you for being the sweetest root in my life and I hope it makes you smile.\n\nJalsa karo and lots of love,`;
+
+function startTypewriter() {
+    if (isTyping) return;
+    isTyping = true;
+    const container = document.getElementById('typewriter-text');
+    if (!container) return;
+    container.innerHTML = '';
+    let i = 0;
+
+    const textNode = document.createElement('span');
+    container.appendChild(textNode);
+
+    const cursor = document.createElement('span');
+    cursor.className = 'typewriter-cursor';
+    cursor.innerHTML = '|';
+    container.appendChild(cursor);
+
+    const signature = document.createElement('p');
+    signature.className = 'signature fade-in-sig';
+    signature.innerText = '\u2014 Harshil';
+    signature.style.display = 'none';
+
+    function typeChar() {
+        if (i < fullLetterText.length) {
+            if (fullLetterText.charAt(i) === '\n') {
+                textNode.innerHTML += '<br>';
+            } else {
+                textNode.innerHTML += fullLetterText.charAt(i);
+            }
+            i++;
+            setTimeout(typeChar, 40);
+        } else {
+            container.appendChild(signature);
+            signature.style.display = 'block';
+            setTimeout(() => {
+                signature.style.opacity = 1;
+            }, 100);
+            cursor.classList.add('blinking');
+        }
+    }
+    typeChar();
+}
+
+function openGift(num) {
+    document.getElementById(`modal-${num}`).style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    if (num === 3) {
+        startTypewriter();
+    }
+}
+
+function closeModal(num) {
+    document.getElementById(`modal-${num}`).style.display = 'none';
+    document.body.style.overflow = '';
+    
+}
+
+// Allow keyboard access on gift boxes (Enter / Space)
+document.querySelectorAll('.gift-box').forEach((box, index) => {
+    box.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openGift(index + 1);
+        }
+    });
+});
+
+// Close modal when clicking outside
+window.onclick = function (event) {
+    if (event.target.classList.contains('modal')) {
+        const num = event.target.id.split('-')[1];
+        closeModal(Number(num));
+    }
+};
+
+// Close modal with Escape key
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        document.querySelectorAll('.modal').forEach((modal) => {
+            if (modal.style.display === 'flex') {
+                closeModal(Number(modal.id.split('-')[1]));
+            }
+        });
+    }
+});
+
+// ---------- Section 4: Friendship timer ----------
+let timerInterval = null;
+
+function startFriendshipTimer() {} function updateFriendshipTimer() {}
+
+// ---------- Background Music (Auto-Play) ----------
+const bgAudio = document.getElementById('bg-music-audio');
+let bgMusicStarted = false;
+
+function startBgMusic() {
+    if (bgMusicStarted) return;
+    bgAudio.volume = 0.5;
+    bgAudio.play().then(() => {
+        bgMusicStarted = true;
+        removeAutoPlayListeners();
+    }).catch(() => {});
+}
+
+// Trigger play on ANY first user interaction to bypass autoplay restrictions
+const autoPlayEvents = ['click', 'touchstart', 'keydown'];
+
+function onFirstInteraction() {
+    if (bgAudio.paused && !bgMusicStarted) {
+        startBgMusic();
+    }
+}
+
+function removeAutoPlayListeners() {
+    autoPlayEvents.forEach(evt => {
+        document.removeEventListener(evt, onFirstInteraction, { capture: true });
+    });
+}
+
+autoPlayEvents.forEach(evt => {
+    document.addEventListener(evt, onFirstInteraction, { capture: true, once: true });
+});
+
+// Try auto-play immediately on page load (works if browser allows it without gesture)
+window.addEventListener('load', () => {
+    startBgMusic();
+});
+
+// ---------- Spirit Animal Quiz ----------
+const quizQuestions = [
+    {
+        question: "What's your ideal morning routine? \u2600\ufe0f",
+        options: [
+            { text: "Waking up early for a sunrise walk \ud83c\udf05", type: 'A' },
+            { text: "Sleeping in and having a lazy brunch \ud83e\udd5e", type: 'B' },
+            { text: "Journaling with a cup of chai \u2615", type: 'C' },
+            { text: "An energetic workout session \ud83c\udfcb\ufe0f", type: 'D' }
+        ]
+    },
+    {
+        question: "What's your favorite season? \ud83c\udf3f",
+        options: [
+            { text: "Spring \u2014 fresh starts and blooming flowers \ud83c\udf38", type: 'A' },
+            { text: "Winter \u2014 cozy blankets and hot chocolate \u2744\ufe0f", type: 'B' },
+            { text: "Autumn \u2014 golden leaves and crisp air \ud83c\udf42", type: 'C' },
+            { text: "Summer \u2014 adventures and sunshine \u2600\ufe0f", type: 'D' }
+        ]
+    },
+    {
+        question: "How do you recharge after a long day? \ud83d\udca4",
+        options: [
+            { text: "A quiet walk in nature \ud83c\udf3f", type: 'A' },
+            { text: "Curling up with a good book or movie \ud83d\udcda", type: 'B' },
+            { text: "Deep conversations with close friends \ud83d\udcac", type: 'C' },
+            { text: "Dancing or doing something creative \ud83c\udfa8", type: 'D' }
+        ]
+    },
+    {
+        question: "Pick your ideal hangout: \ud83c\udf1f",
+        options: [
+            { text: "A peaceful garden or park \ud83c\udf3b", type: 'A' },
+            { text: "A cozy cafe with fairy lights \u2728", type: 'B' },
+            { text: "A bookstore or library \ud83d\udcda", type: 'C' },
+            { text: "An adventure sport or theme park \ud83c\udfa2", type: 'D' }
+        ]
+    },
+    {
+        question: "What do friends love most about you? \ud83d\udc96",
+        options: [
+            { text: "Your calm, wise advice \ud83e\uddd8", type: 'A' },
+            { text: "Your warm, comforting presence \ud83e\uddf8", type: 'B' },
+            { text: "Your deep, meaningful conversations \ud83d\udc96", type: 'C' },
+            { text: "Your infectious energy and laughter \ud83c\udf1f", type: 'D' }
+        ]
+    }
+];
+
+const spiritAnimals = {
+    A: {
+        emoji: '\ud83e\udd8c',
+        name: 'The Graceful Deer',
+        description: 'You move through life with quiet elegance and gentle strength. Your peaceful soul lights up every room. Like a deer in a sunlit forest, you bring calm and beauty wherever you go, Shivani.'
+    },
+    B: {
+        emoji: '\ud83d\udc3b',
+        name: 'The Cozy Bear',
+        description: "You're the warmest, most comforting presence anyone could ask for. Everyone feels safe around you. Like a bear's warm embrace, your friendship is the coziest place in the world, Shivani."
+    },
+    C: {
+        emoji: '\ud83e\udd89',
+        name: 'The Wise Owl',
+        description: 'Your depth and wisdom make you unforgettable. You see beauty where others miss it. Like a wise owl under the moonlight, your insights and conversations are truly magical, Shivani.'
+    },
+    D: {
+        emoji: '\ud83e\udda6',
+        name: 'The Playful Otter',
+        description: 'Your energy is magnetic! You bring joy, laughter, and adventure to everyone around you. Like a playful otter splashing through life, you make every moment an unforgettable celebration, Shivani.'
+    }
+};
+
+let currentQuizQ = 0;
+let quizAnswers = [];
+
+function initQuiz() {
+    currentQuizQ = 0;
+    quizAnswers = [];
+    document.getElementById('quiz-container').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+    const q = quizQuestions[currentQuizQ];
+    document.getElementById('quiz-question').innerText = q.question;
+    document.getElementById('quiz-progress').innerText = `Question ${currentQuizQ + 1} of ${quizQuestions.length}`;
+
+    const optionsContainer = document.getElementById('quiz-options');
+    optionsContainer.innerHTML = '';
+
+    q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.innerText = opt.text;
+        btn.addEventListener('click', () => {
+            // Highlight selection
+            optionsContainer.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            // Record answer and advance after a short delay
+            setTimeout(() => {
+                quizAnswers.push(opt.type);
+                currentQuizQ++;
+                if (currentQuizQ < quizQuestions.length) {
+                    renderQuizQuestion();
+                } else {
+                    showQuizResult();
+                }
+            }, 400);
+        });
+        optionsContainer.appendChild(btn);
+    });
+}
+
+function showQuizResult() {
+    document.getElementById('quiz-container').style.display = 'none';
+
+    // Count answers
+    const counts = { A: 0, B: 0, C: 0, D: 0 };
+    quizAnswers.forEach(a => counts[a]++);
+
+    // Find the most common answer
+    let maxType = 'A';
+    let maxCount = 0;
+    for (const [type, count] of Object.entries(counts)) {
+        if (count > maxCount) {
+            maxCount = count;
+            maxType = type;
+        }
+    }
+
+    const result = spiritAnimals[maxType];
+    document.getElementById('result-emoji').innerText = result.emoji;
+    document.getElementById('result-animal').innerText = result.name;
+    document.getElementById('result-description').innerText = result.description;
+
+    const resultDiv = document.getElementById('quiz-result');
+    resultDiv.style.display = 'block';
+    resultDiv.style.animation = 'none';
+    resultDiv.offsetHeight; // trigger reflow
+    resultDiv.style.animation = 'fadeIn 0.7s ease';
+}
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
